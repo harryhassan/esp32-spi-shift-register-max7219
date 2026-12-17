@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "Hassan Ali",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "m1",
+      "top": -131.29,
+      "left": 212.1,
+      "rotate": 90,
+      "attrs": { "chain": "1" }
+    },
+    {
+      "type": "wokwi-max7219-matrix",
+      "id": "m2",
+      "top": -124.2,
+      "left": 330.21,
+      "rotate": 90,
+      "attrs": { "chain": "1" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5V", "m1:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.2", "m1:GND", "black", [ "h0" ] ],
+    [ "esp:23", "m1:DIN", "green", [ "h0" ] ],
+    [ "esp:18", "m1:CLK", "orange", [ "h0" ] ],
+    [ "esp:5", "m1:CS", "blue", [ "h0" ] ],
+    [ "esp:5V", "m2:VCC", "red", [ "h0" ] ],
+    [ "esp:GND.2", "m2:GND", "black", [ "h0" ] ],
+    [ "esp:23", "m2:DIN", "green", [ "h0" ] ],
+    [ "esp:18", "m2:CLK", "orange", [ "h0" ] ],
+    [ "esp:17", "m2:CS", "purple", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
